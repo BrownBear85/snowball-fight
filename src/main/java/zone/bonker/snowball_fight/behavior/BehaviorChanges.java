@@ -36,8 +36,6 @@ public class BehaviorChanges {
                 .put(EntityType.HUSK, ZombieAttackGoal.class)
                 .put(EntityType.SKELETON, RangedBowAttackGoal.class)
                 .put(EntityType.STRAY, RangedBowAttackGoal.class)
-                .put(EntityType.SPIDER, MeleeAttackGoal.class)
-                .put(EntityType.ENDERMAN, MeleeAttackGoal.class)
                 .put(EntityType.VINDICATOR, MeleeAttackGoal.class)
                 .put(EntityType.PILLAGER, RangedCrossbowAttackGoal.class)
                 .build();
