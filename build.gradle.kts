@@ -4,7 +4,9 @@ plugins {
     id("net.neoforged.moddev")
 }
 
-version = "${sc.properties["mod.version"]}+${sc.current.version}"
+val mcVersion = stonecutter.current.version
+
+version = "${sc.properties["mod.version"]}+${mcVersion}"
 base.archivesName = sc.properties["mod.id"]
 
 val requiredJava = when {
@@ -14,6 +16,13 @@ val requiredJava = when {
     sc.current.parsed >= "1.17" -> JavaVersion.VERSION_16
     else -> JavaVersion.VERSION_1_8
 }
+
+val atFile = when {
+    stonecutter.eval(mcVersion, ">=26.1") -> "26.1.cfg"
+    else -> "1.21.cfg"
+}
+
+val generatedFolder = file("../../src/generated/${mcVersion}/resources/")
 
 repositories {
     /**
@@ -36,7 +45,7 @@ neoForge {
     version = sc.properties["deps.neo_loader"]
 
     mods {
-        register("template") {
+        register(sc.properties["mod.id"]) {
             sourceSet(sourceSets.main.get())
         }
     }
@@ -51,8 +60,29 @@ neoForge {
             gameDirectory = file("../../run/")
             server()
         }
+
+        register("data") {
+            gameDirectory = file("../../run/")
+
+            if (sc.eval(mcVersion, "<1.21.4")) {
+                data()
+            } else {
+                clientData()
+            }
+
+            programArguments.addAll(
+                "--mod", sc.properties["mod.id"],
+                "--all",
+                "--output", generatedFolder.absolutePath,
+                "-existing", file("../../src/main/resources/").absolutePath
+            )
+        }
     }
+
+    accessTransformers.from(project.files("../../src/main/resources/META-INF/accesstransformers/${atFile}"))
 }
+
+sourceSets.main.get().resources.srcDir(generatedFolder)
 
 java {
     withSourcesJar()
@@ -77,9 +107,12 @@ tasks {
             register("name", sc.properties["mod.name"])
             register("version", sc.properties["mod.version"])
             register("minecraft", sc.properties["mod.mc_compat"])
+            register("at_file", atFile)
         }
 
-        filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
+        filesMatching("META-INF/neoforge.mods.toml") {
+            expand(props)
+        }
 
         val mixinJava = "JAVA_${requiredJava.majorVersion}"
         filesMatching("*.mixins.json") { expand("java" to mixinJava) }
@@ -105,4 +138,8 @@ tasks {
         from(jar.flatMap { it.archiveFile }, named<Jar>("sourcesJar").flatMap { it.archiveFile })
         into(rootProject.layout.buildDirectory.file("libs/${sc.properties["mod.version"]}"))
     }
+}
+
+stonecutter {
+    files.disable(current.parsed >= "1.21.11", "zone/bonker/snowball_fight/client/SnowGolemItemLayer.java")
 }

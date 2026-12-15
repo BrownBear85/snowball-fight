@@ -1,4 +1,4 @@
-license = "CC0-1.0"
+license = "AGPLv3"
 
 modLoader="javafml"
 loaderVersion="[1,)"
@@ -7,15 +7,16 @@ loaderVersion="[1,)"
 modId = "${id}"
 displayName = "${name}"
 version = "${version}"
-authors = "Me!"
-description = "This is an example description! Tell everyone what your mod is about!"
+authors = "bonker"
+description = "Turns boring melee combat in cold biomes into an intense snowball fight!"
 
-logoFile = "assets/template/icon.png"
-#displayURL = "..."
-#issueTrackerUrl = "..."
+iconFile = "assets/${id}/icon.png"
 
 [[mixins]]
-config = "template.mixins.json"
+config = "${id}.mixins.json"
+
+[[accessTransformers]]
+file="META-INF/accesstransformers/${at_file}"
 
 [[dependencies.${id}]]
 modId = "minecraft"

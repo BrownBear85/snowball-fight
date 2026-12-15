@@ -1,8 +1,8 @@
 # See https://stonecutter.kikugie.dev/wiki/config/properties#centralized-properties
-mod.id = "template"
-mod.name = "Template"
-mod.group = "com.example"
-mod.version = "0.1.0"
+mod.id = "snowball_fight"
+mod.name = "Snowball Fight"
+mod.group = "zone.bonker"
+mod.version = "1.1"
 
 ["1.21.1"]
 # Mod compatibility range in neoforge.mods.toml
@@ -29,3 +29,7 @@ mod.mc_compat = "[26.3, 26.4)"
 mod.mc_releases = ["26.3"]
 deps.neo_loader = "26.3.0.101"
 
+["26.4"]
+mod.mc_compat = "[26.4, 27.1)"
+mod.mc_releases = ["26.4"]
+deps.neo_loader = "26.4.0.33-beta"

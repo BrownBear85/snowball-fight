@@ -1,11 +1,13 @@
 {
   "required": true,
-  "package": "com.example.mixin",
+  "package": "zone.bonker.snowball_fight.mixin",
   "compatibilityLevel": "${java}",
   "mixins": [
-    "ExampleMixin"
+    "SnowLayerBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "client": [
+  ]
 }

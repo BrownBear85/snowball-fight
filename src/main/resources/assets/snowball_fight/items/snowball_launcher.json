@@ -1,0 +1,33 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "snowball_fight:item/snowball_launcher"
+    },
+    "property": "snowball_fight:loaded",
+    "entries": [
+      {
+        "threshold": 0.001,
+        "model": {
+          "type": "minecraft:model",
+          "model": "snowball_fight:item/low_ammo_snowball_launcher"
+        }
+      },
+      {
+        "threshold": 0.002,
+        "model": {
+          "type": "minecraft:model",
+          "model": "snowball_fight:item/loaded_snowball_launcher"
+        }
+      },
+      {
+        "threshold": 1,
+        "model": {
+          "type": "minecraft:model",
+          "model": "snowball_fight:item/full_snowball_launcher"
+        }
+      }
+    ]
+  }
+}
