@@ -112,6 +112,8 @@ public class SnowballFight {
         ITEMS.register(modEventBus);
         GLM_SERIALIZERS.register(modEventBus);
         DATA_COMPONENT_TYPES.register(modEventBus);
+        //? if >=26.4
+        //RANGE_SELECT_PROPERTIES.register(modEventBus);
     }
 
     // events
