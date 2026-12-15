@@ -1,25 +1,20 @@
-# Stonecutter Fabric template
-## Setup
-1. Review the supported Minecraft versions in `settings.gradle.kts`.
-   For new entries, add `versions/.../gradle.properties` with the same keys as other versions.
-2. Change `mod.group`, `mod.id` and `mod.name` properties in `gradle.properties`.
-3. Rename `com.example` package in `src/main/java`.
-4. Rename `src/main/resources/template.mixins.json` to use your mod's id.
-5. Review the `LICENSE` file. 
-   See the [license decision diagram](https://docs.codeberg.org/getting-started/licensing/#license-decision-diagram) for common options.
-6. Review `src/main/resources/META-INF/neoforge.mods.toml` to have up-to-date properties.
+# bonker's Snowball Fight
 
-## Usage
-- Use `"Set active project to ..."` Gradle tasks to update the Minecraft version
-  available in `src/` classes.
-- Use `buildAndCollect` Gradle task to store mod releases in `build/libs/`.
-- Enable `mod-publish-plugin` in `stonecutter.gradle.kts` and `build.gradle.kts`
-  and the corresponding code blocks to publish releases to Modrinth and Curseforge.
-- Enable `maven-publish` in `build.gradle.kts` and the corresponding code block
-  to publish releases to a personal maven repository.
+**Monsters in snowy regions have learned to throw snowballs... and it's effective. Snowballs are now a deadly weapon!**
 
-## Useful links
-- [Stonecutter beginner's guide](https://stonecutter.kikugie.dev/wiki/start/): *spoiler: you* ***need*** *to understand how it works!*
-- [Neoforge Discord server](https://discord.neoforged.net/): for mod development help.
-- [Stonecutter Discord server](https://discord.kikugie.dev/): for Stonecutter and Gradle help.
-- [How To Ask Questions - the guide](http://www.catb.org/esr/faqs/smart-questions.html): also in [video form](https://www.youtube.com/results?search_query=How+To+Ask+Questions+The+Smart+Way).
+## [Download on Modrinth](https://modrinth.com/project/bonkers-snowball-fight)
+
+-----
+
+Features:
+- Snowballs do damage and have a cooldown
+- Monsters in snowy biomes will fight with snowballs
+- Right click snowy ground to pick up a snowball
+- Icy Snowball: does extra damage
+- Snowball Launcher: A long range weapon that shoots snowballs at high speeds, doing extra damage.
+
+All features can be tweaked in config.
+
+-----
+
+Made for Winterjam 2023
