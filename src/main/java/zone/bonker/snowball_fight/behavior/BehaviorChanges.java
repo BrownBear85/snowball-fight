@@ -42,10 +42,13 @@ public class BehaviorChanges {
                 .put(EntityTypes.HUSK, ZombieAttackGoal.class)
                 .put(EntityTypes.SKELETON, RangedBowAttackGoal.class)
                 .put(EntityTypes.STRAY, RangedBowAttackGoal.class)
-                .put(EntityTypes.SPIDER, MeleeAttackGoal.class)
-                .put(EntityTypes.ENDERMAN, MeleeAttackGoal.class)
+                .put(EntityTypes.BOGGED, RangedBowAttackGoal.class)
                 .put(EntityTypes.VINDICATOR, MeleeAttackGoal.class)
                 .put(EntityTypes.PILLAGER, RangedCrossbowAttackGoal.class)
+
+                //? if >=1.21.11
+                .put(EntityTypes.PARCHED, RangedBowAttackGoal.class)
+
                 .build();
 
         // define which goals interfere with snowball combat to be removed
