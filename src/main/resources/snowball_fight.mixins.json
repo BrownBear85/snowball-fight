@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "zone.bonker.snowball_fight.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "SnowLayerBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+  ]
+}
